@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Muhsin K — Backend Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,900&family=Outfit:wght@300;400;500;600;700&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════════════════
+   VARIABLES & RESET
+════════════════════════════════════════════════════ */
+:root {
+  --cream:   #F6F1E9;
+  --cream2:  #EDE7DA;
+  --ink:     #0A0805;
+  --ink2:    #2A2420;
+  --orange:  #FF3500;
+  --yellow:  #FFE000;
+  --violet:  #5200FF;
+  --sage:    #3D7A5A;
+  --muted:   #8A7D6F;
+  --border:  rgba(10,8,5,0.1);
+  --ff-disp: 'Playfair Display', serif;
+  --ff-body: 'Outfit', sans-serif;
+  --ff-mono: 'DM Mono', monospace;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:var(--ff-body);
+  overflow-x:hidden;
+  cursor:none;
+}
+::selection{background:var(--yellow);color:var(--ink)}
+a{text-decoration:none;color:inherit}
+
+/* ════════════════════════════════════════════════════
+   CUSTOM CURSOR
+════════════════════════════════════════════════════ */
+#cur{
+  position:fixed;z-index:9999;
+  width:12px;height:12px;
+  background:var(--orange);
+  border-radius:50%;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  transition:transform 0.1s,width 0.3s,height 0.3s,background 0.3s,border-radius 0.3s;
+  mix-blend-mode:multiply;
+}
+#cur-ring{
+  position:fixed;z-index:9998;
+  width:44px;height:44px;
+  border:2px solid var(--orange);
+  border-radius:50%;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  transition:width 0.3s,height 0.3s,border-color 0.3s;
+  opacity:0.5;
+}
+body.hov #cur{
+  width:60px;height:60px;
+  background:var(--yellow);
+  border-radius:4px;
+  opacity:0.7;
+}
+body.hov #cur-ring{opacity:0}
+
+/* ════════════════════════════════════════════════════
+   SCROLL BAR & PROGRESS
+════════════════════════════════════════════════════ */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--cream2)}
+::-webkit-scrollbar-thumb{background:var(--orange)}
+#prog{
+  position:fixed;top:0;left:0;z-index:9997;
+  height:3px;background:var(--orange);
+  width:0;transition:width 0.08s linear;
+}
+
+/* ════════════════════════════════════════════════════
+   NAV
+════════════════════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 5%;
+  background:rgba(246,241,233,0.88);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  transform:translateY(-100%);
+  animation:navIn 0.5s 0.8s ease forwards;
+}
+@keyframes navIn{to{transform:translateY(0)}}
+
+.nav-logo{
+  font-family:var(--ff-disp);
+  font-size:1.2rem;
+  font-weight:900;
+  letter-spacing:-0.02em;
+  color:var(--ink);
+}
+.nav-logo span{color:var(--orange)}
+
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  font-family:var(--ff-mono);
+  font-size:0.72rem;
+  color:var(--muted);
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  transition:color 0.2s;
+  position:relative;
+}
+.nav-links a::after{
+  content:'';
+  position:absolute;bottom:-2px;left:0;width:0;
+  height:2px;background:var(--orange);
+  transition:width 0.25s ease;
+}
+.nav-links a:hover,
+.nav-links a.active{color:var(--ink)}
+.nav-links a:hover::after,
+.nav-links a.active::after{width:100%}
+
+.nav-cta{
+  font-family:var(--ff-mono);font-size:0.72rem;
+  letter-spacing:0.08em;text-transform:uppercase;
+  padding:0.6rem 1.4rem;
+  background:var(--ink);color:var(--cream);
+  border-radius:2px;
+  transition:background 0.2s,transform 0.15s;
+}
+.nav-cta:hover{background:var(--orange);transform:translateY(-1px)}
+
+/* ════════════════════════════════════════════════════
+   HERO
+════════════════════════════════════════════════════ */
+#hero{
+  min-height:100vh;
+  padding:7rem 5% 4rem;
+  display:grid;
+  grid-template-columns:1fr 320px;
+  gap:2rem;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+}
+
+/* Big diagonal background block */
+#hero::before{
+  content:'';
+  position:absolute;
+  top:0;right:-10%;
+  width:55%;height:100%;
+  background:var(--ink);
+  clip-path:polygon(18% 0,100% 0,100% 100%,0% 100%);
+  z-index:0;
+}
+
+.hero-left{position:relative;z-index:2}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  font-family:var(--ff-mono);font-size:0.72rem;
+  color:var(--muted);letter-spacing:0.15em;text-transform:uppercase;
+  margin-bottom:1.5rem;
+  opacity:0;animation:fadeUp 0.5s 1s ease forwards;
+}
+.hero-eyebrow::before{
+  content:'';width:24px;height:1px;background:var(--orange);
+}
+.hero-eyebrow .status-dot{
+  width:6px;height:6px;background:var(--sage);border-radius:50%;
+  box-shadow:0 0 0 0 rgba(61,122,90,0.4);
+  animation:ping 2s ease infinite;
+}
+@keyframes ping{
+  0%{box-shadow:0 0 0 0 rgba(61,122,90,0.4)}
+  70%{box-shadow:0 0 0 8px rgba(61,122,90,0)}
+  100%{box-shadow:0 0 0 0 rgba(61,122,90,0)}
+}
+
+.hero-name-line{overflow:hidden}
+.hero-name{
+  font-family:var(--ff-disp);
+  font-size:clamp(4.5rem,10vw,9rem);
+  font-weight:900;
+  line-height:0.9;
+  letter-spacing:-0.04em;
+  color:var(--ink);
+  display:block;
+  transform:translateY(110%);
+  animation:slideUp 0.7s ease forwards;
+}
+.hero-name.delay1{animation-delay:1.1s}
+.hero-name.ital{
+  font-style:italic;color:transparent;
+  -webkit-text-stroke:3px var(--ink);
+}
+.hero-name.orange{color:var(--orange);-webkit-text-stroke:0}
+
+@keyframes slideUp{to{transform:translateY(0)}}
+
+.hero-tagline{
+  font-family:var(--ff-body);font-weight:300;
+  font-size:clamp(1rem,2vw,1.35rem);
+  color:var(--muted);
+  max-width:480px;
+  line-height:1.7;
+  margin-top:1.8rem;
+  opacity:0;animation:fadeUp 0.5s 1.6s ease forwards;
+}
+.hero-tagline strong{color:var(--ink);font-weight:600}
+
+.hero-ctas{
+  display:flex;flex-wrap:wrap;gap:1rem;
+  margin-top:2.5rem;
+  opacity:0;animation:fadeUp 0.5s 1.8s ease forwards;
+}
+
+.btn-fill{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.9rem 2rem;
+  background:var(--orange);color:#fff;
+  font-family:var(--ff-body);font-weight:600;font-size:0.88rem;
+  letter-spacing:0.02em;
+  border-radius:2px;
+  position:relative;overflow:hidden;
+  transition:transform 0.2s;
+}
+.btn-fill::after{
+  content:'';position:absolute;inset:0;
+  background:var(--yellow);
+  transform:translateX(-101%);
+  transition:transform 0.3s ease;
+  z-index:0;
+}
+.btn-fill span{position:relative;z-index:1;color:var(--ink)}
+.btn-fill:hover::after{transform:translateX(0)}
+.btn-fill:hover{transform:translateY(-2px)}
+
+.btn-stroke{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.9rem 2rem;
+  border:2px solid var(--ink);
+  color:var(--ink);
+  font-family:var(--ff-body);font-weight:600;font-size:0.88rem;
+  border-radius:2px;
+  transition:background 0.2s,color 0.2s,transform 0.2s;
+}
+.btn-stroke:hover{background:var(--ink);color:var(--cream);transform:translateY(-2px)}
+
+/* Hero right side — rotated label + stats */
+.hero-right{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;gap:1.5rem;
+  opacity:0;animation:fadeUp 0.5s 2s ease forwards;
+}
+
+.hero-stat-card{
+  background:var(--yellow);
+  border-radius:4px;
+  padding:1.5rem;
+  position:relative;
+  overflow:hidden;
+}
+.hero-stat-card::before{
+  content:'';
+  position:absolute;top:-20px;right:-20px;
+  width:80px;height:80px;
+  background:rgba(0,0,0,0.06);
+  border-radius:50%;
+}
+.hsc-num{
+  font-family:var(--ff-disp);font-size:3rem;
+  font-weight:900;color:var(--ink);line-height:1;
+}
+.hsc-label{
+  font-family:var(--ff-mono);font-size:0.7rem;
+  color:var(--ink2);letter-spacing:0.1em;
+  text-transform:uppercase;margin-top:0.4rem;
+  opacity:0.7;
+}
+
+.hero-stat-card.dark{background:var(--ink)}
+.hero-stat-card.dark .hsc-num{color:var(--yellow)}
+.hero-stat-card.dark .hsc-label{color:rgba(246,241,233,0.5)}
+
+.hero-stat-card.red{background:var(--orange)}
+.hero-stat-card.red .hsc-num{color:#fff}
+.hero-stat-card.red .hsc-label{color:rgba(255,255,255,0.7)}
+
+/* ════════════════════════════════════════════════════
+   MARQUEE STRIP
+════════════════════════════════════════════════════ */
+.marquee-wrap{
+  overflow:hidden;
+  background:var(--orange);
+  padding:0.9rem 0;
+  border-top:2px solid var(--ink);
+  border-bottom:2px solid var(--ink);
+}
+.marquee-track{
+  display:flex;gap:0;
+  white-space:nowrap;
+  animation:marquee 18s linear infinite;
+  width:max-content;
+}
+.marquee-track .item{
+  font-family:var(--ff-disp);
+  font-size:1.1rem;font-style:italic;
+  color:#fff;
+  padding:0 2.5rem;
+  display:inline-flex;align-items:center;gap:2.5rem;
+}
+.marquee-track .item::after{
+  content:'✦';font-style:normal;font-size:0.7rem;opacity:0.6;
+}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ════════════════════════════════════════════════════
+   SECTION BASE
+════════════════════════════════════════════════════ */
+section{position:relative;overflow:hidden}
+.wrap{max-width:1140px;margin:0 auto;padding:0 5%}
+
+.s-eyebrow{
+  display:flex;align-items:center;gap:0.8rem;
+  font-family:var(--ff-mono);font-size:0.7rem;
+  color:var(--orange);letter-spacing:0.2em;text-transform:uppercase;
+  margin-bottom:0.6rem;
+}
+
+.s-heading{
+  font-family:var(--ff-disp);
+  font-size:clamp(2.8rem,6vw,5.5rem);
+  font-weight:900;
+  letter-spacing:-0.03em;
+  line-height:1;
+  color:var(--ink);
+  margin-bottom:3rem;
+}
+.s-heading em{
+  font-style:italic;color:var(--orange);
+}
+.s-heading .outline{
+  -webkit-text-stroke:2px var(--ink);
+  color:transparent;
+}
+
+/* Reveal */
+.rx{
+  opacity:0;transform:translateY(36px);
+  transition:opacity 0.65s ease,transform 0.65s ease;
+}
+.rx.on{opacity:1;transform:translateY(0)}
+
+/* ════════════════════════════════════════════════════
+   ABOUT
+════════════════════════════════════════════════════ */
+#about{
+  padding:7rem 0;
+  background:var(--cream);
+}
+
+.about-layout{
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:6rem;align-items:start;
+}
+
+.about-left{}
+
+.big-letter{
+  font-family:var(--ff-disp);
+  font-size:clamp(8rem,18vw,16rem);
+  font-weight:900;
+  line-height:0.85;
+  color:var(--cream2);
+  -webkit-text-stroke:1px var(--border);
+  position:absolute;
+  top:0;left:-2rem;
+  pointer-events:none;
+  user-select:none;
+}
+
+.about-body{position:relative}
+.about-body p{
+  font-size:1.05rem;color:var(--ink2);
+  line-height:1.9;margin-bottom:1.3rem;
+  font-weight:300;
+}
+.about-body p strong{font-weight:600;color:var(--ink)}
+.about-body p .hi{
+  background:var(--yellow);
+  padding:0 3px;color:var(--ink);font-weight:600;
+}
+
+.about-chips{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.5rem}
+.chip{
+  font-family:var(--ff-mono);font-size:0.72rem;
+  padding:0.4rem 0.9rem;
+  border:1.5px solid var(--ink);
+  border-radius:100px;
+  color:var(--ink);
+  transition:background 0.2s,color 0.2s,transform 0.15s;
+}
+.chip:hover{background:var(--ink);color:var(--cream);transform:translateY(-2px)}
+
+.about-right{}
+
+.about-card{
+  border:2px solid var(--ink);
+  border-radius:6px;
+  overflow:hidden;
+  margin-bottom:1rem;
+}
+.about-card-head{
+  background:var(--ink);
+  padding:0.9rem 1.3rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.about-card-head span{
+  font-family:var(--ff-mono);font-size:0.72rem;
+  color:var(--cream);letter-spacing:0.08em;text-transform:uppercase;
+}
+.about-card-head .icon{font-size:1rem}
+.about-card-body{
+  padding:1.3rem;background:var(--cream);
+}
+.about-card-body p{
+  font-size:0.9rem;color:var(--ink2);line-height:1.7;font-weight:400;
+}
+.about-card.yellow .about-card-head{background:var(--yellow)}
+.about-card.yellow .about-card-head span{color:var(--ink)}
+.about-card.orange .about-card-head{background:var(--orange)}
+.about-card.orange .about-card-head span{color:#fff}
+
+/* ════════════════════════════════════════════════════
+   SKILLS
+════════════════════════════════════════════════════ */
+#skills{
+  padding:7rem 0;
+  background:var(--ink);
+}
+#skills .s-heading{color:var(--cream)}
+#skills .s-heading .outline{
+  -webkit-text-stroke:2px var(--cream);color:transparent;
+}
+#skills .s-eyebrow{color:var(--yellow)}
+
+.skills-list{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:0;
+  border:1px solid rgba(246,241,233,0.12);
+  border-radius:6px;overflow:hidden;
+}
+
+.sk-item{
+  padding:2rem 1.8rem;
+  border-right:1px solid rgba(246,241,233,0.08);
+  border-bottom:1px solid rgba(246,241,233,0.08);
+  transition:background 0.3s;
+  position:relative;overflow:hidden;
+}
+.sk-item::after{
+  content:attr(data-num);
+  position:absolute;bottom:-1rem;right:1rem;
+  font-family:var(--ff-disp);font-size:5rem;font-weight:900;
+  color:rgba(255,255,255,0.03);
+  pointer-events:none;line-height:1;
+}
+.sk-item:hover{background:rgba(255,255,255,0.04)}
+.sk-item:hover::after{color:rgba(255,255,255,0.07)}
+
+.sk-top{
+  display:flex;align-items:center;gap:0.7rem;
+  margin-bottom:1rem;
+}
+.sk-emoji{
+  font-size:1.3rem;
+  width:42px;height:42px;
+  background:rgba(255,224,0,0.1);
+  border:1px solid rgba(255,224,0,0.2);
+  border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+}
+.sk-name{
+  font-family:var(--ff-body);font-weight:700;
+  font-size:0.9rem;color:var(--cream);
+}
+.sk-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+.sk-tag{
+  font-family:var(--ff-mono);font-size:0.7rem;
+  padding:0.28rem 0.65rem;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  color:rgba(246,241,233,0.6);
+  border-radius:3px;
+  transition:all 0.2s;
+}
+.sk-item:hover .sk-tag{
+  background:rgba(255,224,0,0.08);
+  border-color:rgba(255,224,0,0.2);
+  color:var(--yellow);
+}
+
+/* ════════════════════════════════════════════════════
+   EXPERIENCE
+════════════════════════════════════════════════════ */
+#experience{
+  padding:7rem 0;
+  background:var(--cream2);
+}
+
+.exp-grid{
+  display:grid;gap:1.5rem;
+}
+
+.exp-card{
+  background:var(--cream);
+  border:2px solid var(--ink);
+  border-radius:6px;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:260px 1fr;
+  opacity:0;transform:translateY(30px);
+  transition:opacity 0.6s ease,transform 0.6s ease,box-shadow 0.25s;
+}
+.exp-card.on{opacity:1;transform:translateY(0)}
+.exp-card:hover{
+  box-shadow:6px 6px 0 var(--ink);
+  transform:translate(-4px,-4px);
+}
+
+.exp-left{
+  background:var(--ink);
+  padding:2rem 1.8rem;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.exp-title{
+  font-family:var(--ff-disp);
+  font-size:1.2rem;font-weight:700;
+  color:var(--cream);line-height:1.2;
+  margin-bottom:0.5rem;
+}
+.exp-co{
+  font-family:var(--ff-mono);font-size:0.75rem;
+  color:var(--yellow);letter-spacing:0.06em;
+  margin-bottom:auto;
+}
+.exp-dates{
+  font-family:var(--ff-mono);font-size:0.68rem;
+  color:rgba(246,241,233,0.4);
+  margin-top:2rem;
+  letter-spacing:0.08em;
+}
+.exp-tag{
+  display:inline-block;
+  font-family:var(--ff-mono);font-size:0.65rem;
+  background:var(--orange);color:#fff;
+  padding:0.2rem 0.6rem;border-radius:2px;
+  letter-spacing:0.08em;text-transform:uppercase;
+  margin-top:0.5rem;
+  align-self:flex-start;
+}
+
+.exp-right{
+  padding:2rem 2.2rem;
+}
+.exp-context{
+  font-size:0.82rem;color:var(--muted);
+  font-style:italic;margin-bottom:1rem;
+  padding-bottom:1rem;
+  border-bottom:1px solid var(--border);
+}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:0.6rem}
+.exp-bullets li{
+  font-size:0.92rem;color:var(--ink2);
+  padding-left:1.4rem;position:relative;line-height:1.65;
+}
+.exp-bullets li::before{
+  content:'→';
+  position:absolute;left:0;top:0;
+  color:var(--orange);font-size:0.85rem;
+}
+.exp-bullets li b{color:var(--ink);font-weight:600}
+
+/* ════════════════════════════════════════════════════
+   PROJECTS
+════════════════════════════════════════════════════ */
+#projects{
+  padding:7rem 0;
+  background:var(--cream);
+}
+
+.proj-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+}
+
+.proj-card{
+  border:2px solid var(--ink);
+  border-radius:6px;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  opacity:0;transform:translateY(30px);
+  transition:opacity 0.6s ease,transform 0.6s ease,box-shadow 0.25s;
+}
+.proj-card.on{opacity:1;transform:translateY(0)}
+.proj-card:hover{
+  box-shadow:8px 8px 0 var(--ink);
+  transform:translate(-4px,-4px);
+}
+
+.proj-top{
+  padding:2rem;
+  flex:1;
+}
+.proj-num{
+  font-family:var(--ff-disp);
+  font-size:4rem;font-weight:900;
+  color:var(--cream2);
+  line-height:1;margin-bottom:1rem;
+  transition:color 0.3s;
+}
+.proj-card:nth-child(1) .proj-num{color:rgba(255,53,0,0.12)}
+.proj-card:nth-child(2) .proj-num{color:rgba(82,0,255,0.1)}
+.proj-card:nth-child(3) .proj-num{color:rgba(61,122,90,0.12)}
+.proj-card:hover .proj-num{opacity:0.5}
+
+.proj-name{
+  font-family:var(--ff-disp);
+  font-size:1.3rem;font-weight:700;
+  color:var(--ink);margin-bottom:0.8rem;
+  line-height:1.2;
+}
+.proj-desc{
+  font-size:0.88rem;color:var(--muted);
+  line-height:1.75;margin-bottom:1.2rem;
+}
+
+.proj-footer{
+  padding:1.2rem 2rem;
+  border-top:2px solid var(--ink);
+  display:flex;flex-wrap:wrap;gap:0.4rem;
+}
+.proj-card:nth-child(1) .proj-footer{background:var(--orange)}
+.proj-card:nth-child(2) .proj-footer{background:var(--violet)}
+.proj-card:nth-child(3) .proj-footer{background:var(--sage)}
+.p-badge{
+  font-family:var(--ff-mono);font-size:0.68rem;
+  color:#fff;
+  background:rgba(255,255,255,0.15);
+  border:1px solid rgba(255,255,255,0.25);
+  padding:0.22rem 0.55rem;border-radius:2px;
+}
+
+/* ════════════════════════════════════════════════════
+   CONTACT
+════════════════════════════════════════════════════ */
+#contact{
+  padding:8rem 0;
+  background:var(--ink);
+  position:relative;overflow:hidden;
+}
+#contact::before{
+  content:'HIRE';
+  position:absolute;
+  font-family:var(--ff-disp);font-size:30vw;font-weight:900;
+  color:rgba(255,255,255,0.02);
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  letter-spacing:-0.04em;
+  pointer-events:none;white-space:nowrap;
+}
+
+.contact-inner{
+  position:relative;z-index:2;
+  text-align:center;
+}
+
+.contact-big{
+  font-family:var(--ff-disp);
+  font-size:clamp(3rem,8vw,7.5rem);
+  font-weight:900;
+  line-height:0.95;
+  letter-spacing:-0.04em;
+  margin-bottom:1.5rem;
+}
+.contact-big .w1{color:var(--cream);display:block}
+.contact-big .w2{color:var(--orange);font-style:italic;display:block}
+.contact-big .w3{
+  -webkit-text-stroke:2px var(--cream);
+  color:transparent;display:block;
+}
+
+.contact-sub{
+  font-size:1rem;color:rgba(246,241,233,0.5);
+  max-width:420px;margin:0 auto 3rem;line-height:1.75;
+}
+
+.contact-email-btn{
+  display:inline-flex;align-items:center;gap:0.8rem;
+  font-family:var(--ff-disp);font-style:italic;
+  font-size:clamp(1.2rem,2.5vw,1.8rem);
+  color:var(--yellow);
+  border-bottom:2px solid var(--yellow);
+  padding-bottom:0.3rem;
+  transition:color 0.2s,border-color 0.2s;
+  margin-bottom:3rem;
+}
+.contact-email-btn:hover{color:var(--orange);border-color:var(--orange)}
+
+.contact-links{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:1rem;
+}
+.c-pill{
+  display:flex;align-items:center;gap:0.6rem;
+  font-family:var(--ff-mono);font-size:0.75rem;
+  color:rgba(246,241,233,0.5);
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  padding:0.65rem 1.2rem;border-radius:100px;
+  letter-spacing:0.05em;
+  transition:background 0.2s,border-color 0.2s,color 0.2s,transform 0.2s;
+}
+.c-pill:hover{
+  background:rgba(255,224,0,0.08);
+  border-color:rgba(255,224,0,0.25);
+  color:var(--yellow);transform:translateY(-2px);
+}
+
+/* ════════════════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════════════════ */
+footer{
+  background:var(--ink);
+  border-top:1px solid rgba(255,255,255,0.06);
+  padding:1.5rem 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+.f-left{
+  font-family:var(--ff-disp);font-size:1rem;
+  font-weight:900;color:var(--cream);
+}
+.f-left span{color:var(--orange)}
+.f-right{font-family:var(--ff-mono);font-size:0.7rem;color:rgba(246,241,233,0.3)}
+
+/* ════════════════════════════════════════════════════
+   KEYFRAMES
+════════════════════════════════════════════════════ */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ════════════════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════════════════ */
+@media(max-width:960px){
+  #hero{grid-template-columns:1fr;padding-top:7rem}
+  #hero::before{display:none}
+  .hero-right{flex-direction:row;flex-wrap:wrap}
+  .hero-stat-card{flex:1;min-width:120px}
+  .about-layout{grid-template-columns:1fr}
+  .skills-list{grid-template-columns:1fr 1fr}
+  .exp-card{grid-template-columns:1fr}
+  .exp-left{padding:1.5rem}
+  .proj-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+@media(max-width:600px){
+  .skills-list{grid-template-columns:1fr}
+  section{padding:5rem 0}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+<div id="prog"></div>
+
+<!-- ══ NAV ══════════════════════════════════════════════ -->
+<nav id="nav">
+  <div class="nav-logo">M<span>.</span>K</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:muhsinkmhmd@gmail.com" class="nav-cta">Let's Talk</a>
+</nav>
+
+<!-- ══ HERO ═════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <span class="status-dot"></span>
+      Open to Opportunities
+    </div>
+
+    <div class="hero-name-line">
+      <span class="hero-name" style="animation-delay:1s">MUHSIN</span>
+    </div>
+    <div class="hero-name-line">
+      <span class="hero-name ital delay1">K.</span>
+    </div>
+
+    <p class="hero-tagline">
+      Backend Engineer crafting <strong>scalable Laravel APIs</strong> — from EdTech platforms powering <strong>50,000+ learners</strong> to restaurant systems handling 1,000+ concurrent orders. I build backends that last.
+    </p>
+
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-fill"><span>Explore My Work ↓</span></a>
+      <a href="#contact" class="btn-stroke">Get In Touch →</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-stat-card">
+      <div class="hsc-num" data-count="4" data-suf="+">4+</div>
+      <div class="hsc-label">Years of Experience</div>
+    </div>
+    <div class="hero-stat-card dark">
+      <div class="hsc-num" data-count="50" data-suf="k+">50k+</div>
+      <div class="hsc-label">Users Served</div>
+    </div>
+    <div class="hero-stat-card red">
+      <div class="hsc-num" data-count="30" data-suf="+">30+</div>
+      <div class="hsc-label">APIs Built</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MARQUEE ═══════════════════════════════════════════ -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="mq">
+    <span class="item">Laravel Expert</span>
+    <span class="item">PHP 8+ Specialist</span>
+    <span class="item">MySQL Optimisation</span>
+    <span class="item">REST API Design</span>
+    <span class="item">Stripe & Razorpay</span>
+    <span class="item">JWT Authentication</span>
+    <span class="item">Docker & CI/CD</span>
+    <span class="item">Agile Teams</span>
+    <span class="item">Laravel Expert</span>
+    <span class="item">PHP 8+ Specialist</span>
+    <span class="item">MySQL Optimisation</span>
+    <span class="item">REST API Design</span>
+    <span class="item">Stripe & Razorpay</span>
+    <span class="item">JWT Authentication</span>
+    <span class="item">Docker & CI/CD</span>
+    <span class="item">Agile Teams</span>
+  </div>
+</div>
+
+<!-- ══ ABOUT ═════════════════════════════════════════════ -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-layout">
+      <div class="about-body rx">
+        <div class="s-eyebrow">01 — About</div>
+        <h2 class="s-heading" style="margin-bottom:1.5rem">The Engineer<br><em>behind</em><br><span class="outline">the code</span></h2>
+        <p>I'm a backend engineer who genuinely loves the craft. My focus is <strong>Laravel & PHP 8+</strong>, but I think at the systems level — about schema design, API contracts, query efficiency, and production reliability.</p>
+        <p>At <strong>UniAthena</strong>, I built APIs powering <span class="hi">50,000+ learners</span> worldwide, improved response times by ~20%, and shipped consistent bi-weekly releases. At <strong>ExtraazPOS</strong>, I led the backend for 3 restaurant tech products handling high-volume concurrent transactions.</p>
+        <p>I care deeply about the details that most engineers overlook — indexing strategies, payment webhook reliability, N+1 query elimination, and clean API contracts that frontend teams actually enjoy working with.</p>
+        <div class="about-chips">
+          <span class="chip">Open to Relocation</span>
+          <span class="chip">B.Sc. Computer Science</span>
+          <span class="chip">Remote Friendly</span>
+          <span class="chip">Agile & Scrum</span>
+          <span class="chip">EdTech Experience</span>
+        </div>
+      </div>
+
+      <div class="rx" style="transition-delay:0.15s">
+        <div class="about-card">
+          <div class="about-card-head">
+            <span>Current Status</span>
+            <span class="icon">🟢</span>
+          </div>
+          <div class="about-card-body">
+            <p>Available for Backend Engineer roles — on-site, hybrid, or remote. Open to relocation. Let's build something together.</p>
+          </div>
+        </div>
+        <div class="about-card yellow">
+          <div class="about-card-head">
+            <span>Specialisation</span>
+            <span class="icon">⚡</span>
+          </div>
+          <div class="about-card-body">
+            <p>Laravel (8–10) ecosystem, high-performance MySQL systems, payment integrations, and REST API architecture for scalable SaaS & EdTech platforms.</p>
+          </div>
+        </div>
+        <div class="about-card orange">
+          <div class="about-card-head">
+            <span>Currently Learning</span>
+            <span class="icon">🚀</span>
+          </div>
+          <div class="about-card-body">
+            <p>Redis caching, Laravel Horizon for queue management, and AWS fundamentals — doubling down on scalability and cloud-native patterns.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SKILLS ════════════════════════════════════════════ -->
+<section id="skills">
+  <div class="wrap">
+    <div class="rx">
+      <div class="s-eyebrow">02 — Tech Stack</div>
+      <h2 class="s-heading" style="color:var(--cream)">What I<br><em style="color:var(--yellow)">work</em> <span style="-webkit-text-stroke:2px var(--cream);color:transparent">with</span></h2>
+    </div>
+    <div class="skills-list rx">
+      <div class="sk-item" data-num="01">
+        <div class="sk-top"><div class="sk-emoji">⚙️</div><div class="sk-name">Backend</div></div>
+        <div class="sk-tags">
+          <span class="sk-tag">PHP 8+</span><span class="sk-tag">Laravel 8–10</span>
+          <span class="sk-tag">REST APIs</span><span class="sk-tag">Microservices</span>
+          <span class="sk-tag">Queues</span><span class="sk-tag">Cron Jobs</span>
+        </div>
+      </div>
+      <div class="sk-item" data-num="02">
+        <div class="sk-top"><div class="sk-emoji">🗃️</div><div class="sk-name">Databases</div></div>
+        <div class="sk-tags">
+          <span class="sk-tag">MySQL</span><span class="sk-tag">Query Optimisation</span>
+          <span class="sk-tag">Indexing</span><span class="sk-tag">Schema Design</span>
+          <span class="sk-tag">High Concurrency</span>
+        </div>
+      </div>
+      <div class="sk-item" data-num="03">
+        <div class="sk-top"><div class="sk-emoji">🔐</div><div class="sk-name">Auth & Security</div></div>
+        <div class="sk-tags">
+          <span class="sk-tag">JWT</span><span class="sk-tag">Laravel Passport</span>
+          <span class="sk-tag">RBAC</span><span class="sk-tag">OAuth2</span>
+        </div>
+      </div>
+      <div class="sk-item" data-num="04">
+        <div class="sk-top"><div class="sk-emoji">💳</div><div class="sk-name">Payments</div></div>
+        <div class="sk-tags">
+          <span class="sk-tag">Stripe</span><span class="sk-tag">Razorpay</span>
+          <span class="sk-tag">Webhooks</span><span class="sk-tag">Reconciliation</span>
+        </div>
+      </div>
+      <div class="sk-item" data-num="05">
+        <div class="sk-top"><div class="sk-emoji">🛠️</div><div class="sk-name">DevOps & Tools</div></div>
+        <div class="sk-tags">
+          <span class="sk-tag">Docker</span><span class="sk-tag">Git / GitHub</span>
+          <span class="sk-tag">Bitbucket</span><span class="sk-tag">Postman</span><span class="sk-tag">CI/CD</span>
+        </div>
+      </div>
+      <div class="sk-item" data-num="06">
+        <div class="sk-top"><div class="sk-emoji">🚀</div><div class="sk-name">Currently Learning</div></div>
+        <div class="sk-tags">
+          <span class="sk-tag">Redis</span><span class="sk-tag">Laravel Horizon</span>
+          <span class="sk-tag">AWS</span><span class="sk-tag">WebSockets</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EXPERIENCE ════════════════════════════════════════ -->
+<section id="experience">
+  <div class="wrap">
+    <div class="rx">
+      <div class="s-eyebrow">03 — Work History</div>
+      <h2 class="s-heading">Where I've<br>made <em>impact</em></h2>
+    </div>
+    <div class="exp-grid">
+
+      <div class="exp-card">
+        <div class="exp-left">
+          <div>
+            <div class="exp-title">Backend Software Engineer</div>
+            <div class="exp-co">UniAthena Private Limited</div>
+            <span class="exp-tag">EdTech</span>
+          </div>
+          <div class="exp-dates">Aug 2024 — Jan 2026</div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-context">Global EdTech platform · 50,000+ learners worldwide</div>
+          <ul class="exp-bullets">
+            <li>Designed and maintained <b>30+ scalable REST APIs</b> for courses, payments, certificates & tracking.</li>
+            <li>Refactored queries & indexes — cut API response time by <b>~20%</b>, incidents by <b>35%</b>.</li>
+            <li>Implemented JWT & Passport auth covering <b>5+ user roles</b> with RBAC.</li>
+            <li>Delivered bi-weekly releases with <b>zero regressions</b> for 6+ months.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-left">
+          <div>
+            <div class="exp-title">Full Stack Developer</div>
+            <div class="exp-co">ExtraazPOS</div>
+            <span class="exp-tag">Restaurant Tech</span>
+          </div>
+          <div class="exp-dates">Dec 2023 — Jun 2024</div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-context">QR ordering, Web POS & Mobile SPOS systems</div>
+          <ul class="exp-bullets">
+            <li>Led backend for 3 products — owned architecture from schema to API delivery.</li>
+            <li>APIs processing <b>1,000+ concurrent restaurant orders</b> with split bills & partial payments.</li>
+            <li>Stripe & Razorpay integration — <b>99.9% payment reliability</b>.</li>
+            <li>Shipped QR ordering in a <b>6-week sprint</b>; 15+ clients live ahead of schedule.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-left">
+          <div>
+            <div class="exp-title">Full Stack Developer</div>
+            <div class="exp-co">ERE Business Solutions</div>
+            <span class="exp-tag">Web Agency</span>
+          </div>
+          <div class="exp-dates">Feb 2022 — Nov 2023</div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-context">Bespoke Laravel apps for SME clients across multiple verticals</div>
+          <ul class="exp-bullets">
+            <li>Developed <b>8+ client applications</b>; grew from junior to core contributor in 12 months.</li>
+            <li>SQL optimisation reduced average load time by <b>30%</b> across 3 major projects.</li>
+            <li>Maintained <b>99%+ uptime</b> across all production applications.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROJECTS ══════════════════════════════════════════ -->
+<section id="projects">
+  <div class="wrap">
+    <div class="rx">
+      <div class="s-eyebrow">04 — Selected Work</div>
+      <h2 class="s-heading">Things I've<br><em>built</em></h2>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="proj-top">
+          <div class="proj-num">01</div>
+          <div class="proj-name">UniAthena — LMS Backend</div>
+          <p class="proj-desc">Full backend for a global learning platform serving 50k+ monthly sessions. Automated certificate pipeline, ~20% performance uplift, N+1 query elimination across Laravel 9 APIs consumed by Angular & Vue frontends.</p>
+        </div>
+        <div class="proj-footer">
+          <span class="p-badge">Laravel 9</span>
+          <span class="p-badge">MySQL</span>
+          <span class="p-badge">JWT</span>
+          <span class="p-badge">REST API</span>
+          <span class="p-badge">Cron</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <div class="proj-num">02</div>
+          <div class="proj-name">ExtraazPOS — QR Ordering</div>
+          <p class="proj-desc">Real-time restaurant ordering system with live inventory sync across 15+ outlets. High-concurrency MySQL schema with row-level locking. Stripe & Razorpay with webhook reconciliation at 99.9% reliability.</p>
+        </div>
+        <div class="proj-footer">
+          <span class="p-badge">Laravel</span>
+          <span class="p-badge">MySQL</span>
+          <span class="p-badge">Stripe</span>
+          <span class="p-badge">Razorpay</span>
+          <span class="p-badge">WebSockets</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top">
+          <div class="proj-num">03</div>
+          <div class="proj-name">Multi-Client Web Suite</div>
+          <p class="proj-desc">8 bespoke Laravel apps for SME clients across e-commerce, logistics & service booking. Built a reusable API module library cutting development time by ~20% per new client engagement.</p>
+        </div>
+        <div class="proj-footer">
+          <span class="p-badge">Laravel</span>
+          <span class="p-badge">MySQL</span>
+          <span class="p-badge">Docker</span>
+          <span class="p-badge">REST API</span>
+          <span class="p-badge">Git</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ═══════════════════════════════════════════ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-inner rx">
+      <div class="s-eyebrow" style="justify-content:center;color:var(--yellow)">05 — Get In Touch</div>
+      <div class="contact-big">
+        <span class="w1">Let's build</span>
+        <span class="w2">something</span>
+        <span class="w3">great.</span>
+      </div>
+      <p class="contact-sub">Open to Backend Engineer roles — on-site, hybrid, or remote. If you're building something interesting, I'd love to hear about it.</p>
+      <a href="mailto:muhsinkmhmd@gmail.com" class="contact-email-btn">
+        ✉ muhsinkmhmd@gmail.com
+      </a>
+      <div class="contact-links">
+        <a href="tel:+919567541665" class="c-pill">📞 +91 9567541665</a>
+        <a href="https://linkedin.com/in/muhassin-k-45190027a" target="_blank" class="c-pill">🔗 LinkedIn</a>
+        <span class="c-pill">📍 Open to Relocation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════════════════════ -->
+<footer>
+  <div class="f-left">M<span>.</span>K — Backend Engineer</div>
+  <div class="f-right">Crafted with care · 2025</div>
+</footer>
+
+<!-- ══ SCRIPTS ═══════════════════════════════════════════ -->
+<script>
+/* Custom Cursor */
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+});
+(function loop(){
+  rx+=(mx-rx)*0.1;ry+=(my-ry)*0.1;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(loop);
+})();
+document.querySelectorAll('a,button,.chip,.sk-item,.exp-card,.proj-card,.c-pill').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+});
+
+/* Progress */
+const prog=document.getElementById('prog');
+window.addEventListener('scroll',()=>{
+  prog.style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+'%';
+});
+
+/* Active Nav */
+const secs=[...document.querySelectorAll('section[id]')];
+const nls=[...document.querySelectorAll('.nav-links a')];
+const nobs=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting)
+      nls.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));
+  });
+},{threshold:0.35});
+secs.forEach(s=>nobs.observe(s));
+
+/* Scroll Reveal */
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')});
+},{threshold:0.08});
+document.querySelectorAll('.rx,.exp-card,.proj-card').forEach(el=>obs.observe(el));
+
+/* Stagger delays */
+document.querySelectorAll('.exp-card').forEach((c,i)=>c.style.transitionDelay=(i*0.13)+'s');
+document.querySelectorAll('.proj-card').forEach((c,i)=>c.style.transitionDelay=(i*0.1)+'s');
+
+/* Count-up on stat cards */
+function countUp(el){
+  const t=+el.dataset.count,suf=el.dataset.suf||'+';
+  let c=0;const d=1600,st=14,inc=t/(d/st);
+  const iv=setInterval(()=>{
+    c=Math.min(c+inc,t);
+    el.textContent=Math.floor(c)+suf;
+    if(c>=t)clearInterval(iv);
+  },st);
+}
+const cobs=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('[data-count]').forEach(countUp);
+      cobs.unobserve(e.target);
+    }
+  });
+},{threshold:0.3});
+const heroRight=document.querySelector('.hero-right');
+if(heroRight)cobs.observe(heroRight);
+
+/* Exp card hover shadow follow */
+document.querySelectorAll('.exp-card,.proj-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=e.clientX-r.left,y=e.clientY-r.top;
+    const cx=r.width/2,cy=r.height/2;
+    const dx=(x-cx)/cx*4,dy=(y-cy)/cy*4;
+    card.style.setProperty('--sx',dx);
+    card.style.setProperty('--sy',dy);
+  });
+});
+</script>
+</body>
+</html>
